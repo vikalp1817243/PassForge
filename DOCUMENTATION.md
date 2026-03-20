@@ -27,12 +27,13 @@
 17. [Performance Considerations](#17-performance-considerations)
 18. [Browser Compatibility](#18-browser-compatibility)
 19. [Glossary](#19-glossary)
+20. [Analytics Disclosure — Vercel Web Analytics](#20-analytics-disclosure--vercel-web-analytics)
 
 ---
 
 ## 1. Project Overview
 
-**PassForge** is a fully client-side password generator and strength checker. It runs entirely within the user's browser — no server, no database, no network calls, and no telemetry. The project is available in two forms:
+**PassForge** is a fully client-side password generator and strength checker. All password generation and strength analysis runs entirely within the user's browser — no server, no database, and no user data ever leaves the device. When deployed on Vercel, the app includes **Vercel Web Analytics** and **Speed Insights** for monitoring Core Web Vitals (LCP, INP, CLS, TTFB) — these track only page-level performance metrics, not user-generated content. The project is available in two forms:
 
 | Delivery Mode | Description |
 |---|---|
@@ -408,34 +409,34 @@ The QR code area is hidden by default and revealed via a toggle button. When tog
 
 PassForge is architected from the ground up to be **incapable** of collecting user data. This is enforced through multiple complementary mechanisms:
 
-#### 1. No Network Calls
+#### 1. No User-Data Network Calls
 
-- **No external script loading:** All JavaScript and CSS is self-hosted. No CDN calls, no Google Fonts, no analytics scripts.
-- **No API calls:** There is no `fetch()`, `XMLHttpRequest`, or WebSocket connection anywhere in the codebase.
-- **No telemetry:** No tracking pixels, no beacons, no performance telemetry.
+- **No password data is ever transmitted:** Generated passwords, checked passwords, user words, and strength results never leave the browser. There is no `fetch()`, `XMLHttpRequest`, or WebSocket connection that carries user-generated content.
+- **No external script loading for core functionality:** All password generation and checking logic is self-hosted. No CDN calls, no Google Fonts.
 - **Self-hosted fonts:** The Inter and JetBrains Mono typefaces are bundled as TTF files in the `/fonts/` directory, eliminating the typical Google Fonts privacy concern.
+- **Vercel Analytics (deployed version only):** When hosted on Vercel, the app includes Vercel Web Analytics and Speed Insights scripts that report **page-level performance metrics** (Core Web Vitals: LCP, INP, CLS, TTFB). These scripts **do not** access, read, or transmit any password data, user input, or DOM content. See [Section 20: Analytics Disclosure](#20-analytics-disclosure-vercel-web-analytics) for full details.
 
 #### 2. Content Security Policy (CSP)
 
-The `index.html` enforces a strict CSP via a `<meta>` tag:
+The `index.html` enforces a CSP via a `<meta>` tag:
 
 ```html
 <meta http-equiv="Content-Security-Policy" 
   content="default-src 'self'; 
-           script-src 'self'; 
+           script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; 
            style-src 'self' 'unsafe-inline'; 
            img-src 'self' data:; 
            font-src 'self'; 
-           connect-src 'self';">
+           connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com;">
 ```
 
 This policy:
 - **`default-src 'self'`** — Only resources from the same origin are allowed by default.
-- **`script-src 'self'`** — JavaScript can only be loaded from the same origin. No inline scripts, no `eval()`, no external scripts.
+- **`script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com`** — JavaScript from same origin, inline analytics stubs, and the Vercel analytics script domain. No `eval()`, no arbitrary external scripts.
 - **`style-src 'self' 'unsafe-inline'`** — Styles from the same origin plus inline styles (needed for dynamic UI updates).
 - **`img-src 'self' data:`** — Images only from same origin or data URIs (used by the QR code).
 - **`font-src 'self'`** — Fonts only from same origin (the self-hosted TTFs).
-- **`connect-src 'self'`** — XHR/Fetch/WebSocket connections only to same origin — effectively blocking all outbound data transmission.
+- **`connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com`** — Connections to same origin and the two Vercel analytics endpoints (for reporting Core Web Vitals only — no user data).
 
 #### 3. No Storage of Passwords
 
@@ -795,7 +796,7 @@ There is no jQuery, no React, no Vue, no Angular, no Lodash, no Axios, no Webpac
 
 | # | Strength | Details |
 |---|---|---|
-| 1 | **True zero-knowledge architecture** | No server, no database, no analytics, no CDN, no external fonts — mathematically incapable of leaking data |
+| 1 | **Zero-knowledge password handling** | No server, no database, no CDN, no external fonts — passwords and user input never leave the browser. Vercel Analytics tracks only page performance, not content |
 | 2 | **Cryptographically sound randomness** | Uses `crypto.getRandomValues()` with rejection sampling — not `Math.random()` |
 | 3 | **Realistic strength analysis** | zxcvbn models real attacker strategies (dictionary, l33t, keyboard patterns, dates) — far superior to regex-based checkers |
 | 4 | **Full offline support** | Service Worker pre-caches all assets. Install the PWA and use it on an airplane, in a bunker, forever |
@@ -843,7 +844,7 @@ There is no jQuery, no React, no Vue, no Angular, no Lodash, no Axios, no Webpac
 | Server-side data breach | No server — no data to breach |
 | Clipboard sniffing | Auto-wipe clipboard after 30 seconds |
 | XSS / script injection | Strict Content Security Policy |
-| Tracking / analytics fingerprinting | Zero external resources; no cookies; no telemetry |
+| Tracking / analytics fingerprinting | Vercel Web Analytics tracks only Core Web Vitals (page performance); no cookies, no user content tracking, no fingerprinting |
 
 ### Out-of-Scope Threats (What PassForge Cannot Defend Against)
 
@@ -935,4 +936,62 @@ The zxcvbn Web Worker is initialized at app boot (`Checker.init()`). The worker 
 
 ---
 
-> **PassForge** — Forge Unbreakable Passwords. 100% client-side. Zero data sent. Ever.
+## 20. Analytics Disclosure — Vercel Web Analytics
+
+When deployed on Vercel (the production hosted version), PassForge includes two first-party Vercel scripts for monitoring site performance. This section provides full transparency about what they do and what they do **not** do.
+
+### Scripts Added
+
+```html
+<!-- Vercel Web Analytics & Speed Insights (deployed version only) -->
+<!-- Tracks Core Web Vitals (LCP, INP, CLS, TTFB) — no personal data collected -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+```
+
+### What IS Collected (Page Performance Only)
+
+| Metric | Full Name | What It Measures |
+|---|---|---|
+| **LCP** | Largest Contentful Paint | How many milliseconds until the main visual elements appear on screen |
+| **INP** | Interaction to Next Paint | How many milliseconds between a user interaction (e.g., clicking "Generate") and the next visual update |
+| **FID** | First Input Delay | Delay before the browser can respond to the first user interaction |
+| **CLS** | Cumulative Layout Shift | Whether the layout "jumps" or shifts during loading |
+| **TTFB** | Time to First Byte | How fast the Vercel edge server responded before the download started |
+
+These are **Google's Core Web Vitals** — standard, well-documented performance metrics.
+
+### What Is NOT Collected
+
+| Data Type | Collected? |
+|---|---|
+| Generated passwords | ❌ Never |
+| Checked passwords | ❌ Never |
+| User-supplied words | ❌ Never |
+| Strength analysis results | ❌ Never |
+| Clipboard contents | ❌ Never |
+| DOM content or form values | ❌ Never |
+| Cookies | ❌ None set |
+| IP addresses (for tracking) | ❌ Not stored by Vercel Analytics |
+| User fingerprints | ❌ No fingerprinting |
+| Personal identifying info | ❌ None |
+
+### CSP Whitelisting
+
+The Content Security Policy explicitly limits these scripts to two verified Vercel domains:
+- `https://va.vercel-scripts.com` — analytics script delivery
+- `https://vitals.vercel-insights.com` — Core Web Vitals data reporting
+
+No other external domain is permitted by the CSP.
+
+### Offline / Self-Hosted Behavior
+
+When running PassForge locally (e.g., `python3 -m http.server`) or offline via the PWA, the Vercel analytics scripts at `/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js` will **fail to load silently** (404). The inline stubs (`window.va`, `window.si`) act as no-op queues that are never consumed. The app functions identically with or without these scripts.
+
+---
+
+> **PassForge** — Forge Unbreakable Passwords. 100% Client-Side. Zero User Data Sent.

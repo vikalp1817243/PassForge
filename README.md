@@ -89,14 +89,14 @@ passGeneratorChecker/
 
 | Guarantee | How |
 |---|---|
-| **Zero network calls** | No `fetch`, no XHR, no WebSocket, no CDN, no analytics |
-| **No data storage** | Passwords exist only in memory during session; only theme preference is saved |
-| **Content Security Policy** | Strict CSP blocks external scripts, connections, and eval |
+| **Zero password data transmitted** | No `fetch`, no XHR, no WebSocket carrying user content |
+| **No password storage** | Passwords exist only in memory during session; only theme preference is saved |
+| **Content Security Policy** | CSP restricts scripts, connections, and eval |
 | **Clipboard protection** | Auto-wipes after 30 seconds |
 | **Self-hosted fonts** | Inter & JetBrains Mono bundled locally — no Google Fonts tracking |
 | **No permissions (extension)** | The browser extension requests zero permissions |
 
-> For a deep dive, see [DOCUMENTATION.md](DOCUMENTATION.md) → Section 7: Security Model & Data Privacy.
+> **Analytics note:** When deployed on Vercel, the app includes Vercel Web Analytics for monitoring Core Web Vitals (LCP, INP, CLS, TTFB). These track **page performance only** — no passwords, user input, or personal data. See [DOCUMENTATION.md → Section 20](DOCUMENTATION.md) for details.
 
 ---
 
@@ -159,6 +159,23 @@ Extension requires: Chrome 102+, Edge 102+, or Firefox 109+.
 For comprehensive technical documentation — including internal workflows, cryptographic details, threat model analysis, and the full source code walkthrough — see:
 
 📄 **[DOCUMENTATION.md](DOCUMENTATION.md)**
+
+---
+
+## 📊 Analytics Disclosure
+
+When deployed on Vercel, PassForge includes **Vercel Web Analytics** and **Speed Insights** for monitoring [Core Web Vitals](https://web.dev/vitals/):
+
+| Metric | Measures |
+|---|---|
+| **LCP** | Visual loading speed |
+| **INP / FID** | JavaScript responsiveness |
+| **CLS** | UI layout stability |
+| **TTFB** | Edge network speed |
+
+**Not collected:** passwords, user input, DOM content, cookies, fingerprints, or personal data.
+
+When running locally or offline, these scripts silently fail (404) — the app works identically without them.
 
 ---
 

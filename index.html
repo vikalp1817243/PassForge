@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self';">
-  <meta name="description" content="Generate ultra-secure passwords and check their strength — entirely client-side. No data ever leaves your device.">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com;">
+  <meta name="description"
+    content="Generate ultra-secure passwords and check their strength — entirely client-side. No data ever leaves your device.">
   <meta name="theme-color" content="#0a1f44">
 
   <title>PassForge — Secure Password Generator &amp; Checker</title>
@@ -14,7 +17,17 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- Vercel Web Analytics & Speed Insights (deployed version only) -->
+  <!-- Tracks Core Web Vitals (LCP, INP, CLS, TTFB) — no personal data collected -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
+
 <body>
 
   <!-- ───── HEADER ───── -->
@@ -33,8 +46,22 @@
 
       <div class="header-actions">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
-          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
         </button>
         <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
           <span></span><span></span><span></span>
@@ -48,7 +75,8 @@
     <div class="container hero-inner">
       <div class="hero-badge">🔒 100 % Client-Side &middot; Zero Data Sent</div>
       <h1 class="hero-title">Forge <span class="text-accent">Unbreakable</span> Passwords</h1>
-      <p class="hero-subtitle">Generate ultra-secure passwords and audit existing ones — everything runs in your browser. Nothing ever touches a server.</p>
+      <p class="hero-subtitle">Generate ultra-secure passwords and audit existing ones — everything runs in your
+        browser. Nothing ever touches a server.</p>
       <div class="hero-cta">
         <a href="#generator" class="btn btn-primary btn-lg">Start Generating</a>
         <a href="#checker" class="btn btn-outline btn-lg">Check Strength</a>
@@ -62,7 +90,8 @@
     <section class="card section-card" id="generator">
       <div class="section-header">
         <h2 class="section-title">Password Generator</h2>
-        <p class="section-desc">Customize your password's length, inject your own words, and choose exactly where they appear.</p>
+        <p class="section-desc">Customize your password's length, inject your own words, and choose exactly where they
+          appear.</p>
       </div>
 
       <form id="generatorForm" autocomplete="off">
@@ -92,16 +121,10 @@
 
         <!-- User word input -->
         <div class="form-group" id="userWordGroup">
-          <label class="form-label" for="userWords">Your Word(s) <span class="label-optional">(optional for 8-char)</span></label>
-          <input
-            type="text"
-            id="userWords"
-            class="form-input"
-            placeholder="e.g. dragon, coffee"
-            autocomplete="off"
-            spellcheck="false"
-            data-lpignore="true"
-          >
+          <label class="form-label" for="userWords">Your Word(s) <span class="label-optional">(optional for
+              8-char)</span></label>
+          <input type="text" id="userWords" class="form-input" placeholder="e.g. dragon, coffee" autocomplete="off"
+            spellcheck="false" data-lpignore="true">
           <p class="form-hint">Separate multiple words with commas. They'll be woven into the password.</p>
         </div>
 
@@ -193,7 +216,12 @@
 
         <!-- Generate button -->
         <button type="submit" class="btn btn-primary btn-generate" id="generateBtn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10" />
+            <polyline points="23 20 23 14 17 14" />
+            <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15" />
+          </svg>
           Generate Password
         </button>
       </form>
@@ -202,26 +230,29 @@
       <div class="output-area" id="outputArea" style="display:none;">
         <label class="form-label">Your Password</label>
         <div class="password-display">
-          <input
-            type="text"
-            id="passwordOutput"
-            class="password-field"
-            readonly
-            autocomplete="off"
-            spellcheck="false"
-            data-lpignore="true"
-          >
+          <input type="text" id="passwordOutput" class="password-field" readonly autocomplete="off" spellcheck="false"
+            data-lpignore="true">
           <button type="button" class="btn-icon copy-btn" id="copyBtn" title="Copy to clipboard">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
             <span class="copy-label">Copy</span>
           </button>
           <button type="button" class="btn-icon refresh-btn" id="refreshBtn" title="Regenerate">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10" />
+              <polyline points="23 20 23 14 17 14" />
+              <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15" />
+            </svg>
           </button>
         </div>
         <div class="output-meta">
           <span class="meta-entropy" id="metaEntropy"></span>
-          <span class="meta-timer" id="metaTimer" style="display:none;">📋 Clipboard clears in <strong id="clipTimer">30</strong>s</span>
+          <span class="meta-timer" id="metaTimer" style="display:none;">📋 Clipboard clears in <strong
+              id="clipTimer">30</strong>s</span>
         </div>
 
         <!-- QR Code -->
@@ -229,7 +260,13 @@
           <div class="qr-header">
             <span class="form-label" style="margin-bottom:0">QR Code</span>
             <button type="button" class="btn-icon qr-toggle" id="qrToggle" title="Show/Hide QR">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+              </svg>
             </button>
           </div>
           <div class="qr-canvas" id="qrCanvas" style="display:none;"></div>
@@ -248,18 +285,20 @@
       <div class="form-group">
         <label class="form-label" for="checkerInput">Password to Check</label>
         <div class="checker-input-wrap">
-          <input
-            type="password"
-            id="checkerInput"
-            class="form-input checker-field"
-            placeholder="Type or paste a password…"
-            autocomplete="off"
-            spellcheck="false"
-            data-lpignore="true"
-          >
+          <input type="password" id="checkerInput" class="form-input checker-field"
+            placeholder="Type or paste a password…" autocomplete="off" spellcheck="false" data-lpignore="true">
           <button type="button" class="btn-icon toggle-vis" id="toggleVis" title="Show / hide password">
-            <svg class="eye-open" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            <svg class="eye-closed" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            <svg class="eye-open" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg class="eye-closed" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
           </button>
         </div>
       </div>
@@ -296,22 +335,26 @@
         <div class="about-card">
           <div class="about-icon">🔐</div>
           <h3>Web Crypto API</h3>
-          <p>All randomness is generated via <code>crypto.getRandomValues()</code> — the browser's native cryptographic engine. No <code>Math.random()</code>.</p>
+          <p>All randomness is generated via <code>crypto.getRandomValues()</code> — the browser's native cryptographic
+            engine. No <code>Math.random()</code>.</p>
         </div>
         <div class="about-card">
           <div class="about-icon">🛡️</div>
           <h3>Zero Network Calls</h3>
-          <p>Every operation runs in your browser. Nothing — not a single byte — is ever sent to a server. Install the PWA to go fully offline.</p>
+          <p>Every operation runs in your browser. Nothing — not a single byte — is ever sent to a server. Install the
+            PWA to go fully offline.</p>
         </div>
         <div class="about-card">
           <div class="about-icon">📋</div>
           <h3>Auto-Clear Clipboard</h3>
-          <p>After copying, the clipboard is automatically wiped after 30 seconds to prevent other apps from reading your password.</p>
+          <p>After copying, the clipboard is automatically wiped after 30 seconds to prevent other apps from reading
+            your password.</p>
         </div>
         <div class="about-card">
           <div class="about-icon">🧠</div>
           <h3>zxcvbn Intelligence</h3>
-          <p>The strength checker uses Dropbox's zxcvbn library — detecting keyboard patterns, dictionary words, l33t-speak, and more.</p>
+          <p>The strength checker uses Dropbox's zxcvbn library — detecting keyboard patterns, dictionary words,
+            l33t-speak, and more.</p>
         </div>
       </div>
 
@@ -339,4 +382,5 @@
   <script src="js/checker.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>
