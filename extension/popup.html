@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassForge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <img src="icons/icon-48.png" alt="" class="header-icon" width="22" height="22">
+    <span class="header-title">Pass<span class="accent">Forge</span></span>
+  </header>
+
+  <!-- Tab bar -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="generator" id="tabGenerator">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+      Generator
+    </button>
+    <button class="tab" data-tab="checker" id="tabChecker">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Checker
+    </button>
+  </nav>
+
+  <!-- ═══ Generator Panel ═══ -->
+  <section class="panel active" id="panelGenerator">
+    <label class="label">Password Length</label>
+    <div class="length-row" id="lengthRow">
+      <button class="len-btn active" data-len="8">8</button>
+      <button class="len-btn" data-len="12">12</button>
+      <button class="len-btn" data-len="18">18</button>
+      <button class="len-btn" data-len="24">24</button>
+    </div>
+
+    <button class="btn-generate" id="btnGenerate">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+      Generate
+    </button>
+
+    <!-- Output (hidden until generated) -->
+    <div class="output" id="output" style="display:none;">
+      <div class="output-row">
+        <input type="text" id="passOut" class="pass-field" readonly autocomplete="off" spellcheck="false" data-lpignore="true">
+        <button class="btn-copy" id="btnCopy" title="Copy">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+        <button class="btn-copy" id="btnRegen" title="Regenerate">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+        </button>
+      </div>
+      <div class="output-meta" id="outputMeta"></div>
+    </div>
+  </section>
+
+  <!-- ═══ Checker Panel ═══ -->
+  <section class="panel" id="panelChecker">
+    <label class="label" for="checkInput">Enter Password</label>
+    <div class="check-input-row">
+      <input type="password" id="checkInput" class="check-field" placeholder="Type or paste…" autocomplete="off" spellcheck="false" data-lpignore="true">
+      <button class="btn-copy" id="btnToggleVis" title="Show/Hide">
+        <svg class="eye-o" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-c" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+      </button>
+    </div>
+
+    <div class="strength-area" id="strengthArea" style="display:none;">
+      <div class="str-bar-track"><div class="str-bar-fill" id="strBar"></div></div>
+      <div class="str-row">
+        <span class="str-label" id="strLabel">—</span>
+        <span class="str-time" id="strTime"></span>
+      </div>
+      <ul class="str-feedback" id="strFeedback"></ul>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="lib/zxcvbn.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

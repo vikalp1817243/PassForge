@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "PassForge — Password Generator & Checker",
+  "version": "1.0.0",
+  "description": "Generate ultra-secure passwords and check their strength — entirely offline, zero data sent.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "passforge@extension",
+      "strict_min_version": "109.0"
+    }
+  }
+}
