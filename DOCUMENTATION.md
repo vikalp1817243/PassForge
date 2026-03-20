@@ -1,4 +1,4 @@
-# PassForge — Technical Documentation
+# SentinelString — Technical Documentation
 
 > **Version:** 1.0.0  
 > **Last Updated:** March 20, 2026  
@@ -33,7 +33,7 @@
 
 ## 1. Project Overview
 
-**PassForge** is a fully client-side password generator and strength checker. All password generation and strength analysis runs entirely within the user's browser — no server, no database, and no user data ever leaves the device. When deployed on Vercel, the app includes **Vercel Web Analytics** and **Speed Insights** for monitoring Core Web Vitals (LCP, INP, CLS, TTFB) — these track only page-level performance metrics, not user-generated content. The project is available in two forms:
+**SentinelString** is a fully client-side password generator and strength checker. All password generation and strength analysis runs entirely within the user's browser — no server, no database, and no user data ever leaves the device. When deployed on Vercel, the app includes **Vercel Web Analytics** and **Speed Insights** for monitoring Core Web Vitals (LCP, INP, CLS, TTFB) — these track only page-level performance metrics, not user-generated content. The project is available in two forms:
 
 | Delivery Mode | Description |
 |---|---|
@@ -54,7 +54,7 @@
 
 ## 2. Architecture & File Structure
 
-PassForge follows a **zero-dependency, zero-build-step** vanilla JavaScript architecture. There is no bundler, no transpiler, and no Node.js runtime required. The entire application is composed of static files served directly from disk or a simple HTTP server.
+SentinelString follows a **zero-dependency, zero-build-step** vanilla JavaScript architecture. There is no bundler, no transpiler, and no Node.js runtime required. The entire application is composed of static files served directly from disk or a simple HTTP server.
 
 ```
 passGeneratorChecker/
@@ -120,7 +120,7 @@ Each module uses the **Revealing Module Pattern** (IIFE returning a public API),
 
 ## 3. Cryptographic Foundation — Web Crypto API
 
-PassForge derives **all randomness** from the browser's native **Web Cryptography API**, specifically `crypto.getRandomValues()`. This is a critical design choice that separates PassForge from the vast majority of online password generators, which typically rely on `Math.random()`.
+SentinelString derives **all randomness** from the browser's native **Web Cryptography API**, specifically `crypto.getRandomValues()`. This is a critical design choice that separates SentinelString from the vast majority of online password generators, which typically rely on `Math.random()`.
 
 ### Why `crypto.getRandomValues()` and Not `Math.random()`?
 
@@ -135,7 +135,7 @@ PassForge derives **all randomness** from the browser's native **Web Cryptograph
 
 A common pitfall when generating bounded random integers is **modulo bias**. If you compute `randomValue % max`, the result is not uniformly distributed when `max` does not evenly divide the range of the random value.
 
-PassForge solves this with **rejection sampling** in `crypto-utils.js`:
+SentinelString solves this with **rejection sampling** in `crypto-utils.js`:
 
 ```javascript
 function secureRandom(max) {
@@ -338,7 +338,7 @@ zxcvbn returns a **score from 0 to 4**:
 
 ### Crack Time Estimation
 
-zxcvbn estimates real-world crack times for multiple attack scenarios. PassForge displays the **offline slow hashing** scenario (`offline_slow_hashing_1e4_per_second`), which models an attacker with:
+zxcvbn estimates real-world crack times for multiple attack scenarios. SentinelString displays the **offline slow hashing** scenario (`offline_slow_hashing_1e4_per_second`), which models an attacker with:
 - A stolen password hash
 - A slow hashing algorithm (bcrypt, scrypt, argon2)
 - ~10,000 guesses per second
@@ -347,7 +347,7 @@ This is the most realistic worst-case for properly secured credentials.
 
 ### Web Worker Architecture
 
-Computing zxcvbn analysis is CPU-intensive (the library itself is ~400 KB). To avoid blocking the main thread and degrading UI responsiveness, PassForge runs zxcvbn inside a **Web Worker**:
+Computing zxcvbn analysis is CPU-intensive (the library itself is ~400 KB). To avoid blocking the main thread and degrading UI responsiveness, SentinelString runs zxcvbn inside a **Web Worker**:
 
 ```
 Main Thread (app.js)                   Web Worker (worker.js)
@@ -366,7 +366,7 @@ Main Thread (app.js)                   Web Worker (worker.js)
 
 ### Strength Breakdown Display
 
-For every checked password, PassForge shows:
+For every checked password, SentinelString shows:
 - **Strength bar** — color-coded from red (score 0) through green (score 4), animated fill
 - **Label** — "Very Weak" through "Very Strong"
 - **Crack time** — human-readable estimate (e.g., "3 hours", "centuries")
@@ -381,7 +381,7 @@ The web app includes a QR code feature (not available in the browser extension) 
 
 ### Library Used
 
-PassForge uses the `qrcode-generator` library (bundled as `lib/qrcode.js`). This is a pure JavaScript QR code generator with no dependencies.
+SentinelString uses the `qrcode-generator` library (bundled as `lib/qrcode.js`). This is a pure JavaScript QR code generator with no dependencies.
 
 ### Generation Parameters
 
@@ -407,7 +407,7 @@ The QR code area is hidden by default and revealed via a toggle button. When tog
 
 ### Zero Data Collection — The Complete Picture
 
-PassForge is architected from the ground up to be **incapable** of collecting user data. This is enforced through multiple complementary mechanisms:
+SentinelString is architected from the ground up to be **incapable** of collecting user data. This is enforced through multiple complementary mechanisms:
 
 #### 1. No User-Data Network Calls
 
@@ -480,7 +480,7 @@ Even with all the above protections, a sufficiently motivated attacker with cont
 - **Read the DOM** via a browser extension or devtools if the page is open.
 - **Inspect browser memory** via a debugging tool.
 
-These are **local machine compromises** outside the scope of a web application's threat model. PassForge mitigates them where possible (auto-clear clipboard, no persistent storage) but cannot fully defend against a compromised local environment.
+These are **local machine compromises** outside the scope of a web application's threat model. SentinelString mitigates them where possible (auto-clear clipboard, no persistent storage) but cannot fully defend against a compromised local environment.
 
 ---
 
@@ -488,12 +488,12 @@ These are **local machine compromises** outside the scope of a web application's
 
 ### Web App Manifest
 
-The `manifest.json` declares PassForge as a PWA:
+The `manifest.json` declares SentinelString as a PWA:
 
 ```json
 {
-  "name": "PassForge — Password Generator & Checker",
-  "short_name": "PassForge",
+  "name": "SentinelString — Password Generator & Checker",
+  "short_name": "SentinelString",
   "description": "Generate ultra-secure passwords and check their strength — entirely client-side.",
   "start_url": "/",
   "display": "standalone",
@@ -526,7 +526,7 @@ The Service Worker (`sw.js`) implements a **cache-first with network fallback** 
 
 **Asset Pre-caching:** On install, the Service Worker pre-caches all 20+ assets (HTML, CSS, JS, fonts, icons, libraries). This means the app works **100% offline** immediately after first visit.
 
-**Cache Versioning:** The cache name includes a version string (`passforge-v3`). On activation, old caches are deleted:
+**Cache Versioning:** The cache name includes a version string (`sentinelstring-v3`). On activation, old caches are deleted:
 
 ```javascript
 self.addEventListener('activate', (e) => {
@@ -545,11 +545,11 @@ self.addEventListener('activate', (e) => {
 
 ### Install Prompt
 
-PassForge intercepts the `beforeinstallprompt` event to show a custom install banner:
+SentinelString intercepts the `beforeinstallprompt` event to show a custom install banner:
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Install PassForge for offline use — works without     │
+│  Install SentinelString for offline use — works without     │
 │  internet forever.                         [Install]   │
 └────────────────────────────────────────────────────────┘
 ```
@@ -558,14 +558,14 @@ PassForge intercepts the `beforeinstallprompt` event to show a custom install ba
 
 ## 9. Browser Extension (Manifest V3)
 
-PassForge ships a standalone browser extension in the `extension/` directory, compatible with both Chromium-based browsers and Firefox.
+SentinelString ships a standalone browser extension in the `extension/` directory, compatible with both Chromium-based browsers and Firefox.
 
 ### Manifest V3 Configuration
 
 ```json
 {
   "manifest_version": 3,
-  "name": "PassForge — Password Generator & Checker",
+  "name": "SentinelString — Password Generator & Checker",
   "version": "1.0.0",
   "action": {
     "default_popup": "popup.html",
@@ -573,7 +573,7 @@ PassForge ships a standalone browser extension in the `extension/` directory, co
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "passforge@extension",
+      "id": "sentinelstring@extension",
       "strict_min_version": "109.0"
     }
   }
@@ -758,7 +758,7 @@ This section traces the exact execution path when a user generates a password.
 
 ## 13. Third-Party Libraries
 
-PassForge uses exactly **two** third-party libraries, both bundled locally:
+SentinelString uses exactly **two** third-party libraries, both bundled locally:
 
 ### 1. zxcvbn (Dropbox)
 
@@ -818,7 +818,7 @@ There is no jQuery, no React, no Vue, no Angular, no Lodash, no Axios, no Webpac
 
 | # | Limitation | Details |
 |---|---|---|
-| 1 | **No password storage/vault** | PassForge generates and checks passwords but does not store them. You need a separate password manager for persistence |
+| 1 | **No password storage/vault** | SentinelString generates and checks passwords but does not store them. You need a separate password manager for persistence |
 | 2 | **No cross-device sync** | Since there is no server, passwords cannot be synced between devices (by design, for privacy) |
 | 3 | **Entropy estimation is approximate** | The `estimateEntropy()` function uses a simplified Shannon model; actual entropy depends on the specific generation algorithm |
 | 4 | **Extension is a simplified subset** | The browser extension lacks user word injection, placement options, character set customization, QR codes, and dark mode |
@@ -835,7 +835,7 @@ There is no jQuery, no React, no Vue, no Angular, no Lodash, no Axios, no Webpac
 
 ## 16. Threat Model & Attack Surface Analysis
 
-### In-Scope Threats (What PassForge Defends Against)
+### In-Scope Threats (What SentinelString Defends Against)
 
 | Threat | Mitigation |
 |---|---|
@@ -846,12 +846,12 @@ There is no jQuery, no React, no Vue, no Angular, no Lodash, no Axios, no Webpac
 | XSS / script injection | Strict Content Security Policy |
 | Tracking / analytics fingerprinting | Vercel Web Analytics tracks only Core Web Vitals (page performance); no cookies, no user content tracking, no fingerprinting |
 
-### Out-of-Scope Threats (What PassForge Cannot Defend Against)
+### Out-of-Scope Threats (What SentinelString Cannot Defend Against)
 
 | Threat | Reason |
 |---|---|
 | Compromised local machine (keylogger, screen recorder) | Application-level security cannot prevent OS-level compromise |
-| Malicious browser extension reading DOM | The browser extension model allows extensions to read page content (PassForge's own extension is safe, but others may not be) |
+| Malicious browser extension reading DOM | The browser extension model allows extensions to read page content (SentinelString's own extension is safe, but others may not be) |
 | Physical shoulder-surfing | User responsibility — use the eye-toggle to hide passwords in the checker |
 | Memory forensics | JavaScript GC limits the effectiveness of memory wiping |
 | Social engineering | Out of scope for a password tool |
@@ -938,7 +938,7 @@ The zxcvbn Web Worker is initialized at app boot (`Checker.init()`). The worker 
 
 ## 20. Analytics Disclosure — Vercel Web Analytics
 
-When deployed on Vercel (the production hosted version), PassForge includes two first-party Vercel scripts for monitoring site performance. This section provides full transparency about what they do and what they do **not** do.
+When deployed on Vercel (the production hosted version), SentinelString includes two first-party Vercel scripts for monitoring site performance. This section provides full transparency about what they do and what they do **not** do.
 
 ### Scripts Added
 
@@ -990,8 +990,8 @@ No other external domain is permitted by the CSP.
 
 ### Offline / Self-Hosted Behavior
 
-When running PassForge locally (e.g., `python3 -m http.server`) or offline via the PWA, the Vercel analytics scripts at `/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js` will **fail to load silently** (404). The inline stubs (`window.va`, `window.si`) act as no-op queues that are never consumed. The app functions identically with or without these scripts.
+When running SentinelString locally (e.g., `python3 -m http.server`) or offline via the PWA, the Vercel analytics scripts at `/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js` will **fail to load silently** (404). The inline stubs (`window.va`, `window.si`) act as no-op queues that are never consumed. The app functions identically with or without these scripts.
 
 ---
 
-> **PassForge** — Forge Unbreakable Passwords. 100% Client-Side. Zero User Data Sent.
+> **SentinelString** — Guard Every Character. 100% Client-Side. Zero User Data Sent.

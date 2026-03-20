@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════
-   PassForge Extension — popup.js
+   SentinelString Extension — popup.js
    Self-contained generator + checker
    ═══════════════════════════════════════════ */
 

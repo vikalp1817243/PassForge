@@ -1,6 +1,6 @@
 {
-  "name": "PassForge — Password Generator & Checker",
-  "short_name": "PassForge",
+  "name": "SentinelString — Password Generator & Checker",
+  "short_name": "SentinelString",
   "description": "Generate ultra-secure passwords and check their strength — entirely client-side.",
   "start_url": "/",
   "display": "standalone",

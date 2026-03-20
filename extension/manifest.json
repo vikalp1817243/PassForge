@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "PassForge — Password Generator & Checker",
+  "name": "SentinelString — Password Generator & Checker",
   "version": "1.0.0",
   "description": "Generate ultra-secure passwords and check their strength — entirely offline, zero data sent.",
   "action": {
@@ -18,7 +18,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "passforge@extension",
+      "id": "sentinelstring@extension",
       "strict_min_version": "109.0"
     }
   }

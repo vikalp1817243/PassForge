@@ -2,7 +2,7 @@
    sw.js — Service Worker (cache-first)
    ═══════════════════════════════════════════ */
 
-const CACHE_NAME = 'passforge-v3';
+const CACHE_NAME = 'sentinelstring-v3';
 const ASSETS = [
   '/',
   '/index.html',

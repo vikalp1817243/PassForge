@@ -1,13 +1,13 @@
-# 🔐 PassForge — Secure Password Generator & Checker
+# 🔐 SentinelString — Secure Password Generator & Checker
 
-> **Forge unbreakable passwords. Check their strength. 100% client-side. Zero data sent. Ever.**
+> **Generate unbreakable passwords. Check their strength. 100% client-side. Zero data sent. Ever.**
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Version](https://img.shields.io/badge/version-1.0.0-brightgreen.svg)
 ![Build](https://img.shields.io/badge/build_step-none-orange.svg)
 ![Offline](https://img.shields.io/badge/offline-ready-success.svg)
 
-PassForge is a privacy-first password tool that runs **entirely in your browser**. No server, no database, no tracking, no network calls — not a single byte ever leaves your device.
+SentinelString is a privacy-first password tool that runs **entirely in your browser**. No server, no database, no tracking, no network calls — not a single byte ever leaves your device.
 
 ---
 
@@ -53,7 +53,7 @@ Open `http://localhost:8000` in your browser. That's it.
 1. Open `chrome://extensions` (or `about:debugging` in Firefox)
 2. Enable **Developer Mode**
 3. Click **Load Unpacked** and select the `extension/` folder
-4. PassForge appears in your toolbar
+4. SentinelString appears in your toolbar
 
 ---
 
@@ -164,7 +164,7 @@ For comprehensive technical documentation — including internal workflows, cryp
 
 ## 📊 Analytics Disclosure
 
-When deployed on Vercel, PassForge includes **Vercel Web Analytics** and **Speed Insights** for monitoring [Core Web Vitals](https://web.dev/vitals/):
+When deployed on Vercel, SentinelString includes **Vercel Web Analytics** and **Speed Insights** for monitoring [Core Web Vitals](https://web.dev/vitals/):
 
 | Metric | Measures |
 |---|---|
@@ -186,5 +186,5 @@ This project is open-source. See [LICENSE](LICENSE) for details.
 ---
 
 <p align="center">
-  <strong>PassForge</strong> — 100% Open-Source · Client-Side · Zero Tracking
+  <strong>SentinelString</strong> — 100% Open-Source · Client-Side · Zero Tracking
 </p>
